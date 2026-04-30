@@ -1,0 +1,217 @@
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+
+local RemoteEvent = RS:WaitForChild("Remote"):WaitForChild("Event")
+local RaceRemote = RemoteEvent:WaitForChild("Race"):WaitForChild("AddCoinsOrWins")
+local OnlineRemote = RemoteEvent:WaitForChild("Online"):WaitForChild("[C-S]IWannaGetThisReward")
+local SpinRemote = RemoteEvent:WaitForChild("Spin"):WaitForChild("[C-S]GetSpinReward")
+local LuckFunction = RS:WaitForChild("Remote"):WaitForChild("Function"):WaitForChild("Luck"):WaitForChild("[C-S]doLuck")
+local TokenRemote = RemoteEvent:WaitForChild("EventActive"):WaitForChild("[C-S]PickToken")
+
+local MainTab = Window:CreateTab("Main")
+local PetsTab = Window:CreateTab("Pets")
+local PotionsTab = Window:CreateTab("Potions")
+
+local autoCash = false
+MainTab:CreateToggle({
+    Name = "Auto Inf Cash",
+    CurrentValue = false,
+    Callback = function(v)
+        autoCash = v
+        if v then
+            task.spawn(function()
+                while autoCash do
+                    RaceRemote:FireServer(math.huge, "Coins")
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoWins = false
+MainTab:CreateToggle({
+    Name = "Auto Inf Wins",
+    CurrentValue = false,
+    Callback = function(v)
+        autoWins = v
+        if v then
+            task.spawn(function()
+                while autoWins do
+                    RaceRemote:FireServer(math.huge, "Wins")
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoSpins = false
+MainTab:CreateToggle({
+    Name = "Auto Spins",
+    CurrentValue = false,
+    Callback = function(v)
+        autoSpins = v
+        if v then
+            task.spawn(function()
+                while autoSpins do
+                    OnlineRemote:FireServer(10)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoToken = false
+MainTab:CreateToggle({
+    Name = "Auto Token",
+    CurrentValue = false,
+    Callback = function(v)
+        autoToken = v
+        if v then
+            task.spawn(function()
+                while autoToken do
+                    TokenRemote:FireServer()
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoCashPotion = false
+PotionsTab:CreateToggle({
+    Name = "Auto Cash Potion",
+    CurrentValue = false,
+    Callback = function(v)
+        autoCashPotion = v
+        if v then
+            task.spawn(function()
+                while autoCashPotion do
+                    OnlineRemote:FireServer(2)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoSpeedPotion = false
+PotionsTab:CreateToggle({
+    Name = "Auto Speed Potions",
+    CurrentValue = false,
+    Callback = function(v)
+        autoSpeedPotion = v
+        if v then
+            task.spawn(function()
+                while autoSpeedPotion do
+                    OnlineRemote:FireServer(6)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoTrophyPotion = false
+PotionsTab:CreateToggle({
+    Name = "Auto Trophy Potions",
+    CurrentValue = false,
+    Callback = function(v)
+        autoTrophyPotion = v
+        if v then
+            task.spawn(function()
+                while autoTrophyPotion do
+                    OnlineRemote:FireServer(8)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoOtherPotion = false
+PotionsTab:CreateToggle({
+    Name = "Auto Other Potion",
+    CurrentValue = false,
+    Callback = function(v)
+        autoOtherPotion = v
+        if v then
+            task.spawn(function()
+                while autoOtherPotion do
+                    SpinRemote:FireServer(300003)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoOpPet = false
+PetsTab:CreateToggle({
+    Name = "Auto Op Pet",
+    CurrentValue = false,
+    Callback = function(v)
+        autoOpPet = v
+        if v then
+            task.spawn(function()
+                while autoOpPet do
+                    SpinRemote:FireServer(300006)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoSpiritGod = false
+PetsTab:CreateToggle({
+    Name = "Auto Spirit God",
+    CurrentValue = false,
+    Callback = function(v)
+        autoSpiritGod = v
+        if v then
+            task.spawn(function()
+                while autoSpiritGod do
+                    OnlineRemote:FireServer(12)
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local autoBestEgg = false
+PetsTab:CreateToggle({
+    Name = "Auto Best Egg (30Qi)",
+    CurrentValue = false,
+    Callback = function(v)
+        autoBestEgg = v
+        if v then
+            task.spawn(function()
+                while autoBestEgg do
+                    local args = {
+                        "Egg5_2",
+                        {
+                            ["Demon Tree"] = "Demon Tree",
+                            ["Mythic Advocate"] = "Mythic Advocate",
+                            ["Mythic Candycorn Lord"] = "Mythic Candycorn Lord",
+                            ["Galactic Bunny"] = "Galactic Bunny"
+                        },
+                        20
+                    }
+                    LuckFunction:InvokeServer(unpack(args))
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+Rayfield:Notify({
+    Title = "Script Loaded",
+    Content = "All toggles are ready!",
+    Duration = 3
+})
